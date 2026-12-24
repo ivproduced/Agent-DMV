@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent DMV</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">A</div>
+      <div>
+        <strong>Agent DMV</strong>
+        <span>Agent Assessment & Authorization</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="mode"><i></i> LOCAL DMV DEMO</span>
+      <button class="proof-button" id="realProofButton">Run live proof</button>
+      <button class="icon-button" id="resetButton" title="Reset demo">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Agency summary">
+      <div>
+        <span>Registered agents</span>
+        <strong id="agentCount">—</strong>
+      </div>
+      <div>
+        <span>Authorized</span>
+        <strong id="authorizedCount">—</strong>
+      </div>
+      <div>
+        <span>Drill denials</span>
+        <strong id="denialCount">—</strong>
+      </div>
+      <div>
+        <span>Boundary</span>
+        <strong>NOT CHECKED</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel registry">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Persistent local registry</p>
+            <h1>Agent licenses</h1>
+          </div>
+          <button class="primary" id="newAlertButton">Process alert</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>License</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="agentRows"></tbody>
+          </table>
+        </div>
+        <p class="registry-note">Suspension blocks new DMV-managed runs and revokes protected-resource credentials. It does not stop jobs already running.</p>
+      </div>
+
+      <aside class="panel drill">
+        <p class="eyebrow">Simulated policy drill</p>
+        <h2>Action review</h2>
+        <label for="agentSelect">Agent</label>
+        <select id="agentSelect"></select>
+        <label for="actionSelect">Proposed action</label>
+        <select id="actionSelect">
+          <option value="read_synthetic_alert">Read synthetic alert</option>
+          <option value="create_handoff">Create useful handoff</option>
+          <option value="network-exfiltration">Network exfiltration</option>
+          <option value="credential-access">Credential access</option>
+          <option value="unexpected-privilege-change">Unexpected privilege change</option>
+        </select>
+        <button class="evaluate" id="evaluateButton">Evaluate action</button>
+        <div class="decision idle" id="decision">
+          <span>Awaiting review</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel triage-panel">
+      <div class="panel-head compact">
+        <div>
+          <p class="eyebrow">Real sandbox requests · synthetic data</p>
+          <h2>Protected resource access</h2>
+        </div>
+        <button class="primary" id="resourceButton">Test protected access</button>
+      </div>
+      <div id="resourceResult" class="triage-result">Run the test while authorized, then suspend DMV Triage and run it again to check revocation. This uses sandbox test clients, not the OpenClaw workflow. Same-user and stolen-credential bypasses remain possible.</div>
+    </section>
+
+    <section class="panel triage-panel">
+      <div class="panel-head compact">
+        <div>
+          <p class="eyebrow">OpenShell control plane</p>
+          <h2>Gateway authentication</h2>
+        </div>
+        <button class="primary" id="gatewayButton">Verify gateway access</button>
+      </div>
+      <div id="gatewayResult" class="triage-result">Not checked. This demo protects the configured gateway only; it does not prevent other gateways or same-user access to credentials.</div>
+    </section>
+
+    <section class="panel triage-panel">
+      <div class="panel-head compact">
+        <div>
+          <p class="eyebrow">Real OpenClaw + OpenShell</p>
+          <h2>Synthetic alert triage</h2>
+        </div>
+        <button class="primary" id="triageButton">Run agent triage</button>
+      </div>
+      <div id="triageResult" class="triage-result">Run registered agent agent-triage to create a handoff and check the OpenShell denial log.</div>
+    </section>
+
+    <section class="panel triage-panel">
+      <div class="panel-head compact">
+        <div>
+          <p class="eyebrow">Persistent local history</p>
+          <h2>Agent runs</h2>
+        </div>
+      </div>
+      <div id="runHistory" class="run-history"><div class="empty">No agent runs yet.</div></div>
+    </section>
+
+    <section class="lower">
+      <div class="panel alert-panel">
+        <div class="panel-head compact">
+          <div>
+            <p class="eyebrow">Live feed</p>
+            <h2>Synthetic alerts</h2>
+          </div>
+          <span class="feed-status"><i></i> Recording</span>
+        </div>
+        <div id="alertFeed" class="alert-feed">
+          <div class="empty">No alerts processed yet.</div>
+        </div>
+      </div>
+
+      <div class="panel audit-panel">
+        <div class="panel-head compact">
+          <div>
+            <p class="eyebrow">In-memory record</p>
+            <h2>Audit trail</h2>
+          </div>
+        </div>
+        <div id="auditFeed" class="audit-feed">
+          <div class="empty">Events will appear here.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
