@@ -1,0 +1,20 @@
+{
+  "name": "agent-dmv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "triage": "node triage.js",
+    "gateway:setup": "node scripts/gateway.js setup",
+    "gateway:serve": "node scripts/gateway.js serve",
+    "gateway:verify": "node scripts/gateway.js verify",
+    "gateway:prepare-proof": "node scripts/gateway.js prepare-proof",
+    "gateway:prepare-resource": "node scripts/gateway.js prepare-resource",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
